@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Green Matter — Suplementos Alimentares Naturais</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Raleway:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --black:#060D08;
+  --deep:#0A1F14;
+  --forest:#1A3D27;
+  --gold:#C9A44A;
+  --gold-light:#E8D89A;
+  --gold-pale:#F0E8D0;
+  --cream:#F5EFE0;
+  --muted:rgba(201,164,74,0.35);
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--black);
+  color:var(--cream);
+  font-family:'Cormorant Garamond',serif;
+  cursor:none;
+  overflow-x:hidden;
+}
+
+/* CURSOR */
+#cursor{position:fixed;width:8px;height:8px;background:var(--gold);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .15s ease,opacity .2s;mix-blend-mode:difference}
+#cursor-ring{position:fixed;width:36px;height:36px;border:1px solid rgba(201,164,74,.5);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .3s,height .3s,border-color .3s;mix-blend-mode:difference}
+body:hover #cursor{opacity:1}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.6rem 3rem;
+  background:linear-gradient(to bottom,rgba(6,13,8,.95) 0%,transparent 100%);
+  backdrop-filter:blur(0px);
+  transition:backdrop-filter .4s,background .4s;
+}
+nav.scrolled{backdrop-filter:blur(20px);background:rgba(6,13,8,.9)}
+.nav-logo{
+  font-size:1.15rem;letter-spacing:.35em;font-weight:300;color:var(--gold);text-transform:uppercase;
+  display:flex;align-items:center;gap:.8rem;
+}
+.nav-logo-mark{width:28px;height:28px;position:relative}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{
+  font-family:'Raleway',sans-serif;font-size:.77rem;letter-spacing:.2em;text-transform:uppercase;
+  color:rgba(240,232,208,.5);text-decoration:none;transition:color .3s;
+}
+.nav-links a:hover{color:var(--gold)}
+.nav-cta{
+  font-family:'Raleway',sans-serif;font-size:.77rem;letter-spacing:.18em;text-transform:uppercase;
+  padding:.7rem 1.8rem;border:1px solid var(--gold);color:var(--gold);
+  background:transparent;cursor:none;transition:all .35s;
+}
+.nav-cta:hover{background:var(--gold);color:var(--black)}
+
+/* CANVAS BACKGROUND */
+#bg-canvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none}
+
+/* HERO */
+.hero{
+  position:relative;z-index:1;
+  min-height:100vh;
+  display:flex;align-items:center;justify-content:center;
+  text-align:center;padding:0 2rem;
+}
+.hero-inner{max-width:860px}
+.hero-eyebrow{
+  font-family:'Raleway',sans-serif;font-size:.72rem;letter-spacing:.45em;
+  text-transform:uppercase;color:var(--gold);margin-bottom:2rem;
+  opacity:0;animation:fadeUp .8s .3s forwards;
+}
+.hero-title{
+  font-size:clamp(3.85rem,8vw,7.7rem);font-weight:300;line-height:.95;
+  letter-spacing:-.02em;color:var(--gold-pale);
+  opacity:0;animation:fadeUp .9s .5s forwards;
+}
+.hero-title em{font-style:italic;color:var(--gold)}
+.hero-subtitle{
+  font-size:1.27rem;font-weight:300;font-style:italic;
+  color:rgba(240,232,208,.55);margin:1.8rem auto 0;max-width:480px;line-height:1.7;
+  opacity:0;animation:fadeUp .9s .75s forwards;
+}
+.hero-divider{
+  width:1px;height:60px;background:linear-gradient(to bottom,transparent,var(--gold),transparent);
+  margin:2.5rem auto;opacity:0;animation:fadeIn 1s 1s forwards;
+}
+.hero-cta-group{
+  display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;
+  opacity:0;animation:fadeUp .8s 1.1s forwards;
+}
+.btn-primary{
+  font-family:'Raleway',sans-serif;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;
+  padding:1rem 2.8rem;background:var(--gold);color:var(--black);
+  border:1px solid var(--gold);cursor:none;transition:all .35s;font-weight:500;
+}
+.btn-primary:hover{background:transparent;color:var(--gold)}
+.btn-ghost{
+  font-family:'Raleway',sans-serif;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;
+  padding:1rem 2.8rem;background:transparent;color:var(--gold-pale);
+  border:1px solid rgba(240,232,208,.25);cursor:none;transition:all .35s;
+}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+
+/* SIGIL */
+.hero-sigil{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:min(600px,90vw);height:min(600px,90vw);
+  opacity:.04;pointer-events:none;z-index:-1;
+  animation:rotateSlow 80s linear infinite;
+}
+
+/* MARQUEE */
+.marquee-wrap{
+  position:relative;z-index:1;border-top:1px solid var(--muted);border-bottom:1px solid var(--muted);
+  overflow:hidden;padding:.9rem 0;background:rgba(10,31,20,.6);
+  backdrop-filter:blur(8px);
+}
+.marquee-track{display:flex;gap:0;white-space:nowrap;animation:marquee 28s linear infinite}
+.marquee-track:hover{animation-play-state:paused}
+.marquee-item{
+  font-family:'Raleway',sans-serif;font-size:.69rem;letter-spacing:.35em;
+  text-transform:uppercase;color:var(--gold);padding:0 3rem;opacity:.7;
+  display:inline-flex;align-items:center;gap:1.5rem;
+}
+.marquee-item::after{content:"✦";font-size:.55rem;opacity:.6}
+
+/* SECTION SHARED */
+section{position:relative;z-index:1}
+.section-label{
+  font-family:'Raleway',sans-serif;font-size:.67rem;letter-spacing:.4em;
+  text-transform:uppercase;color:var(--gold);opacity:.6;margin-bottom:1rem;
+}
+.section-title{
+  font-size:clamp(2.4rem,4vw,3.85rem);font-weight:300;line-height:1.1;
+  color:var(--gold-pale);letter-spacing:-.01em;
+}
+.section-title em{font-style:italic;color:var(--gold)}
+
+/* PHILOSOPHY */
+.philosophy{padding:8rem 3rem 6rem;display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center;max-width:1200px;margin:0 auto}
+.philosophy-text .section-title{margin-bottom:2rem}
+.philosophy-body{
+  font-size:1.16rem;font-weight:300;font-style:italic;line-height:1.85;
+  color:rgba(240,232,208,.6);
+}
+.philosophy-body p+p{margin-top:1.2rem}
+.philosophy-visual{position:relative;display:flex;align-items:center;justify-content:center}
+.philosophy-orb{
+  width:340px;height:340px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,rgba(42,90,44,.5) 0%,rgba(10,31,20,.1) 70%);
+  border:1px solid rgba(201,164,74,.2);
+  display:flex;align-items:center;justify-content:center;position:relative;
+  animation:breathe 6s ease-in-out infinite;
+}
+.philosophy-orb::before{
+  content:'';position:absolute;inset:-20px;border-radius:50%;
+  border:1px solid rgba(201,164,74,.08);animation:breathe 6s ease-in-out 1s infinite;
+}
+.philosophy-orb::after{
+  content:'';position:absolute;inset:-44px;border-radius:50%;
+  border:1px solid rgba(201,164,74,.04);animation:breathe 6s ease-in-out 2s infinite;
+}
+.orb-text{text-align:center}
+.orb-number{font-size:3.5rem;font-weight:300;color:var(--gold);line-height:1}
+.orb-label{font-family:'Raleway',sans-serif;font-size:.6rem;letter-spacing:.35em;text-transform:uppercase;color:rgba(201,164,74,.5);margin-top:.4rem}
+
+/* PRODUCTS */
+.products{padding:5rem 3rem 8rem;max-width:1200px;margin:0 auto}
+.products-header{text-align:center;margin-bottom:5rem}
+.products-header .section-title{margin:.8rem auto;max-width:600px}
+.products-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+
+.product-card{
+  position:relative;overflow:hidden;
+  background:rgba(10,31,20,.7);
+  border:1px solid rgba(201,164,74,.15);
+  padding:3rem;
+  transition:border-color .4s, transform .4s;
+  group:true;
+}
+.product-card:hover{border-color:rgba(201,164,74,.5);transform:translateY(-4px)}
+.product-card::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 0%,rgba(201,164,74,.06) 0%,transparent 65%);
+  opacity:0;transition:opacity .5s;
+}
+.product-card:hover::before{opacity:1}
+
+.product-badge{
+  font-family:'Raleway',sans-serif;font-size:.61rem;letter-spacing:.35em;text-transform:uppercase;
+  color:var(--gold);border:1px solid rgba(201,164,74,.3);
+  display:inline-block;padding:.4rem 1rem;margin-bottom:2rem;
+}
+.product-icon{
+  width:80px;height:80px;margin-bottom:2rem;position:relative;
+}
+.product-icon svg{width:100%;height:100%}
+.product-name{
+  font-size:2.2rem;font-weight:300;color:var(--gold-pale);
+  letter-spacing:-.01em;margin-bottom:.5rem;
+}
+.product-name em{font-style:italic;color:var(--gold)}
+.product-desc{
+  font-size:1.05rem;font-style:italic;font-weight:300;
+  color:rgba(240,232,208,.45);line-height:1.75;margin-bottom:2rem;
+}
+.product-benefits{list-style:none;margin-bottom:2.5rem}
+.product-benefits li{
+  font-family:'Raleway',sans-serif;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;
+  color:rgba(201,164,74,.7);padding:.5rem 0;border-bottom:1px solid rgba(201,164,74,.08);
+  display:flex;align-items:center;gap:.8rem;
+}
+.product-benefits li::before{content:'—';color:var(--gold);opacity:.4}
+.product-footer{display:flex;align-items:center;justify-content:space-between}
+.product-price{
+  font-size:1.76rem;font-weight:300;color:var(--gold);
+}
+.product-price span{font-family:'Raleway',sans-serif;font-size:.72rem;letter-spacing:.15em;display:block;color:rgba(201,164,74,.4);text-transform:uppercase}
+.product-buy{
+  font-family:'Raleway',sans-serif;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;
+  padding:.8rem 2rem;border:1px solid var(--gold);color:var(--gold);
+  background:transparent;cursor:none;transition:all .3s;
+}
+.product-buy:hover{background:var(--gold);color:var(--black)}
+
+/* INGREDIENTS */
+.ingredients{
+  padding:7rem 3rem;
+  background:linear-gradient(to bottom,transparent,rgba(10,31,20,.4),transparent);
+  border-top:1px solid rgba(201,164,74,.08);border-bottom:1px solid rgba(201,164,74,.08);
+}
+.ingredients-inner{max-width:1100px;margin:0 auto;text-align:center}
+.ingredients-inner .section-title{margin:.8rem auto 4rem}
+.ingredients-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:2px;
+}
+.ingredient-item{
+  padding:3rem 2rem;border:1px solid rgba(201,164,74,.06);
+  position:relative;overflow:hidden;transition:border-color .4s;
+}
+.ingredient-item:hover{border-color:rgba(201,164,74,.2)}
+.ingredient-item::after{
+  content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);
+  width:0;height:1px;background:var(--gold);transition:width .4s;
+}
+.ingredient-item:hover::after{width:60%}
+.ingredient-symbol{
+  font-size:2.4rem;font-style:italic;color:var(--gold);opacity:.6;
+  margin-bottom:1rem;display:block;
+}
+.ingredient-name{
+  font-size:1.32rem;font-weight:300;color:var(--gold-pale);margin-bottom:.5rem;
+}
+.ingredient-detail{
+  font-family:'Raleway',sans-serif;font-size:.69rem;letter-spacing:.12em;text-transform:uppercase;
+  color:rgba(201,164,74,.4);line-height:1.6;
+}
+
+/* RITUAL SECTION */
+.ritual{padding:8rem 3rem;max-width:900px;margin:0 auto;text-align:center}
+.ritual .section-title{margin:.8rem auto 3rem}
+.ritual-steps{display:flex;flex-direction:column;gap:0}
+.ritual-step{
+  display:grid;grid-template-columns:80px 1fr;gap:2.5rem;
+  align-items:start;text-align:left;padding:2.5rem 0;
+  border-bottom:1px solid rgba(201,164,74,.08);position:relative;
+}
+.ritual-step:last-child{border-bottom:none}
+.step-num{
+  font-size:3.5rem;font-weight:300;color:var(--gold);opacity:.2;
+  line-height:1;letter-spacing:-.04em;
+}
+.step-content{}
+.step-title{font-size:1.3rem;font-weight:300;color:var(--gold-pale);margin-bottom:.5rem}
+.step-desc{font-size:.95rem;font-style:italic;color:rgba(240,232,208,.45);line-height:1.7;font-weight:300}
+
+/* TESTIMONIALS */
+.testimonials{padding:7rem 3rem;background:rgba(10,31,20,.3)}
+.testimonials-inner{max-width:1100px;margin:0 auto;text-align:center}
+.testimonials-inner .section-title{margin:.8rem auto 4rem}
+.testimonials-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+.testimonial{
+  padding:2.5rem;border:1px solid rgba(201,164,74,.1);
+  position:relative;transition:border-color .4s;
+}
+.testimonial:hover{border-color:rgba(201,164,74,.3)}
+.testimonial::before{
+  content:'"';font-size:5rem;line-height:.7;color:var(--gold);opacity:.15;
+  position:absolute;top:1.5rem;left:2rem;font-style:italic;
+}
+.testimonial-text{
+  font-size:1.05rem;font-style:italic;font-weight:300;
+  color:rgba(240,232,208,.55);line-height:1.8;margin-bottom:1.8rem;
+  position:relative;z-index:1;
+}
+.testimonial-author{
+  font-family:'Raleway',sans-serif;font-size:.62rem;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--gold);opacity:.6;
+}
+.stars{color:var(--gold);font-size:.7rem;margin-bottom:1rem;opacity:.7}
+
+/* CTA BANNER */
+.cta-banner{
+  padding:8rem 3rem;text-align:center;
+  background:radial-gradient(ellipse at 50% 50%,rgba(42,90,44,.2) 0%,transparent 70%);
+  border-top:1px solid rgba(201,164,74,.08);
+}
+.cta-banner .section-title{margin:.8rem auto 1.5rem;max-width:700px}
+.cta-subtitle{
+  font-size:1.16rem;font-style:italic;color:rgba(240,232,208,.4);
+  margin-bottom:3rem;
+}
+.cta-big{margin:0 auto;max-width:fit-content}
+
+/* FOOTER */
+footer{
+  padding:3rem 3rem;
+  border-top:1px solid rgba(201,164,74,.12);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.footer-logo{font-size:1.1rem;letter-spacing:.35em;font-weight:300;color:var(--gold);text-transform:uppercase}
+.footer-copy{font-family:'Raleway',sans-serif;font-size:.69rem;letter-spacing:.12em;color:rgba(240,232,208,.25);text-transform:uppercase}
+.footer-links{display:flex;gap:2rem}
+.footer-links a{font-family:'Raleway',sans-serif;font-size:.69rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(240,232,208,.3);text-decoration:none;transition:color .3s}
+.footer-links a:hover{color:var(--gold)}
+
+/* SCROLL REVEAL */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:.1s}
+.reveal-delay-2{transition-delay:.2s}
+.reveal-delay-3{transition-delay:.3s}
+.reveal-delay-4{transition-delay:.4s}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes rotateSlow{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+@keyframes floatParticle{0%,100%{opacity:0;transform:translateY(0) scale(0)}20%{opacity:.6}80%{opacity:.3}100%{opacity:0;transform:translateY(-120px) scale(.3)}}
+
+/* LINE DECORATION */
+.line-accent{width:40px;height:1px;background:var(--gold);opacity:.4;display:inline-block;vertical-align:middle;margin-right:1rem}
+
+/* GRAIN overlay */
+.grain{
+  position:fixed;inset:0;z-index:200;pointer-events:none;opacity:.025;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:200px 200px;
+}
+</style>
+</head>
+<body>
+
+<div class="grain"></div>
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+<canvas id="bg-canvas"></canvas>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">
+    <svg class="nav-logo-mark" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="14" cy="14" r="13" stroke="#C9A44A" stroke-width=".6"/>
+      <circle cx="14" cy="14" r="9" stroke="#C9A44A" stroke-width=".4" stroke-dasharray="2 2.5"/>
+      <path d="M14 5 L15.4 10.8 L21 10.8 L16.5 14.1 L18.1 20 L14 16.8 L9.9 20 L11.5 14.1 L7 10.8 L12.6 10.8 Z" stroke="#C9A44A" stroke-width=".7" stroke-linejoin="round" fill="none"/>
+      <circle cx="14" cy="14" r="1.5" fill="#C9A44A"/>
+    </svg>
+    Green Matter
+  </div>
+  <ul class="nav-links">
+    <li><a href="#products">Produtos</a></li>
+    <li><a href="#ingredients">Fórmula</a></li>
+  </ul>
+  <button class="nav-cta">Comprar Agora</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <svg class="hero-sigil" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="200" cy="200" r="190" stroke="#C9A44A" stroke-width="0.5"/>
+    <circle cx="200" cy="200" r="160" stroke="#C9A44A" stroke-width="0.3" stroke-dasharray="3 4"/>
+    <circle cx="200" cy="200" r="120" stroke="#C9A44A" stroke-width="0.3"/>
+    <circle cx="200" cy="200" r="80" stroke="#C9A44A" stroke-width="0.5" stroke-dasharray="2 3"/>
+    <polygon points="200,30 232,110 316,110 249,160 274,244 200,196 126,244 151,160 84,110 168,110" stroke="#C9A44A" stroke-width="0.5" fill="none"/>
+    <polygon points="200,60 226,136 306,136 243,176 268,252 200,212 132,252 157,176 94,136 174,136" stroke="#C9A44A" stroke-width="0.2" fill="none" transform="rotate(18 200 200)"/>
+    <line x1="200" y1="10" x2="200" y2="390" stroke="#C9A44A" stroke-width="0.2" opacity="0.4"/>
+    <line x1="10" y1="200" x2="390" y2="200" stroke="#C9A44A" stroke-width="0.2" opacity="0.4"/>
+    <line x1="54" y1="54" x2="346" y2="346" stroke="#C9A44A" stroke-width="0.2" opacity="0.3"/>
+    <line x1="346" y1="54" x2="54" y2="346" stroke="#C9A44A" stroke-width="0.2" opacity="0.3"/>
+    <circle cx="200" cy="200" r="6" stroke="#C9A44A" stroke-width="0.8" fill="none"/>
+  </svg>
+
+  <div class="hero-inner">
+    <div class="hero-eyebrow"><span class="line-accent"></span>Suplementação Natural Premium</div>
+    <h1 class="hero-title">A matéria<br>que te <em>transforma</em></h1>
+    <p class="hero-subtitle">Suplementos alimentares de origem pura, formulados para complementar uma alimentação variada e equilibrada.</p>
+    <div class="hero-divider"></div>
+    <div class="hero-cta-group">
+      <button class="btn-primary" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Explorar Produtos</button>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track" id="marquee">
+    <span class="marquee-item">Magnésio Bisglicinato</span>
+    <span class="marquee-item">Alta Biodisponibilidade</span>
+    <span class="marquee-item">Conforme RDC 243/2018</span>
+    <span class="marquee-item">Fabricante Licenciado</span>
+    <span class="marquee-item">Fórmula Pura</span>
+    <span class="marquee-item">Zinco + Selênio</span>
+    <span class="marquee-item">100% Natural</span>
+    <span class="marquee-item">Green Matter</span>
+    <span class="marquee-item">Magnésio Bisglicinato</span>
+    <span class="marquee-item">Alta Biodisponibilidade</span>
+    <span class="marquee-item">Conforme RDC 243/2018</span>
+    <span class="marquee-item">Fabricante Licenciado</span>
+    <span class="marquee-item">Fórmula Pura</span>
+    <span class="marquee-item">Zinco + Selênio</span>
+    <span class="marquee-item">100% Natural</span>
+    <span class="marquee-item">Green Matter</span>
+  </div>
+</div>
+
+<!-- PHILOSOPHY -->
+<section class="philosophy reveal">
+  <div class="philosophy-text">
+    <div class="section-label">Nossa Filosofia</div>
+    <h2 class="section-title">Natureza<br>com <em>propósito</em></h2>
+    <div class="philosophy-body">
+      <p>Green Matter nasceu da crença de que o corpo humano já possui tudo de que precisa. Nossa missão é fornecer os nutrientes que a natureza desenvolveu ao longo de milênios — na forma mais biodisponível e pura possível.</p>
+      <p>Cada cápsula é uma decisão intencional. Sem fillers. Sem corantes. Sem excesso. Apenas o que importa, na dose certa, no momento certo.</p>
+    </div>
+  </div>
+  <div class="philosophy-visual reveal reveal-delay-2">
+    <div class="philosophy-orb">
+      <div class="orb-text">
+        <div class="orb-number">3</div>
+        <div class="orb-label">Produtos</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+  <div class="products-header reveal">
+    <div class="section-label">Linha Green Matter</div>
+    <h2 class="section-title">Cada fórmula,<br>uma <em>intenção</em></h2>
+  </div>
+  <div class="products-grid">
+
+    <!-- Magnésio -->
+    <div class="product-card reveal reveal-delay-1">
+      <div class="product-badge">01 — Equilíbrio</div>
+      <div class="product-icon">
+        <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="40" cy="40" r="36" stroke="#C9A44A" stroke-width="0.8" opacity="0.4"/>
+          <circle cx="40" cy="40" r="26" stroke="#C9A44A" stroke-width="0.5" stroke-dasharray="2 3" opacity="0.5"/>
+          <path d="M40 18 C40 18 28 30 28 40 C28 50 34 56 40 56 C46 56 52 50 52 40 C52 30 40 18 40 18Z" stroke="#C9A44A" stroke-width="1" fill="rgba(201,164,74,.07)"/>
+          <path d="M40 56 L40 22" stroke="#C9A44A" stroke-width="0.8" stroke-linecap="round" opacity="0.5"/>
+          <path d="M40 38 C36 36 32 32 32 32" stroke="#C9A44A" stroke-width="0.8" stroke-linecap="round" opacity="0.5"/>
+          <path d="M40 32 C43 30 47 27 47 27" stroke="#C9A44A" stroke-width="0.8" stroke-linecap="round" opacity="0.5"/>
+          <circle cx="40" cy="40" r="2.5" fill="#C9A44A" opacity="0.7"/>
+        </svg>
+      </div>
+      <h3 class="product-name">Magnésio<br><em>Bisglicinato</em></h3>
+      <p class="product-desc">A forma quelada do magnésio, com glicina para maior conforto gástrico. Contribui para o funcionamento normal do sistema nervoso e para a redução do cansaço e da fadiga.<sup>*</sup></p>
+      <ul class="product-benefits">
+        <li>Contribui ao funcionamento normal do sistema nervoso<sup>*</sup></li>
+        <li>Contribui à manutenção da função muscular normal<sup>*</sup></li>
+        <li>Contribui à redução do cansaço e da fadiga<sup>*</sup></li>
+        <li>Contribui ao metabolismo energético normal<sup>*</sup></li>
+      </ul>
+      <div class="product-footer">
+        <div class="product-price">
+          <span>a partir de</span>
+          R$ 89
+        </div>
+        <button class="product-buy">Comprar</button>
+      </div>
+    </div>
+
+    <!-- Testo Natural -->
+    <div class="product-card reveal reveal-delay-2">
+      <div class="product-badge">02 — Vitalidade</div>
+      <div class="product-icon">
+        <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="40" cy="40" r="36" stroke="#C9A44A" stroke-width="0.8" opacity="0.4"/>
+          <path d="M40 15 L43.5 28 L57 28 L46.5 36.5 L50 50 L40 42 L30 50 L33.5 36.5 L23 28 L36.5 28 Z" stroke="#C9A44A" stroke-width="1" fill="rgba(201,164,74,.07)" stroke-linejoin="round"/>
+          <path d="M30 58 C30 58 25 65 25 65" stroke="#C9A44A" stroke-width="0.8" stroke-linecap="round" opacity="0.5"/>
+          <path d="M50 58 C50 58 55 65 55 65" stroke="#C9A44A" stroke-width="0.8" stroke-linecap="round" opacity="0.5"/>
+          <circle cx="40" cy="40" r="2.5" fill="#C9A44A" opacity="0.7"/>
+          <circle cx="40" cy="15" r="1.5" fill="#C9A44A" opacity="0.5"/>
+        </svg>
+      </div>
+      <h3 class="product-name">Testo<br><em>Natural</em></h3>
+      <p class="product-desc">Complexo botânico com Tribulus Terrestris, Zinco e Selênio. O zinco contribui para a manutenção de níveis normais de testosterona no sangue.<sup>*</sup></p>
+      <ul class="product-benefits">
+        <li>O zinco contribui à manutenção da testosterona normal<sup>*</sup></li>
+        <li>O zinco contribui ao metabolismo macronutrientes<sup>*</sup></li>
+        <li>Selênio contribui à função tireoidiana normal<sup>*</sup></li>
+        <li>Zinco contribui ao funcionamento normal do sistema imunológico<sup>*</sup></li>
+      </ul>
+      <div class="product-footer">
+        <div class="product-price">
+          <span>a partir de</span>
+          R$ 119
+        </div>
+        <button class="product-buy">Comprar</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- INGREDIENTS -->
+<section class="ingredients" id="ingredients">
+  <div class="ingredients-inner">
+    <div class="section-label reveal">Composição</div>
+    <h2 class="section-title reveal">A fórmula por <em>dentro</em></h2>
+    <div class="ingredients-grid">
+      <div class="ingredient-item reveal reveal-delay-1">
+        <span class="ingredient-symbol">Mg</span>
+        <div class="ingredient-name">Magnésio Bisglicinato</div>
+        <div class="ingredient-detail">Forma Quelada<br>300mg por dose</div>
+      </div>
+      <div class="ingredient-item reveal reveal-delay-2">
+        <span class="ingredient-symbol">⊕</span>
+        <div class="ingredient-name">Tribulus Terrestris</div>
+        <div class="ingredient-detail">Extrato Padronizado<br>500mg por dose</div>
+      </div>
+      <div class="ingredient-item reveal reveal-delay-3">
+        <span class="ingredient-symbol">Zn</span>
+        <div class="ingredient-name">Zinco Bisglicinato</div>
+        <div class="ingredient-detail">Forma Quelada · 100% IDR<br>11mg por dose</div>
+      </div>
+      <div class="ingredient-item reveal reveal-delay-1">
+        <span class="ingredient-symbol">Se</span>
+        <div class="ingredient-name">Selênio</div>
+        <div class="ingredient-detail">Selenometionina · 100% IDR<br>55mcg por dose</div>
+      </div>
+      <div class="ingredient-item reveal reveal-delay-2">
+        <span class="ingredient-symbol">○</span>
+        <div class="ingredient-name">Cápsula Vegana</div>
+        <div class="ingredient-detail">HPMC · Sem gelatina<br>Zero corantes</div>
+      </div>
+      <div class="ingredient-item reveal reveal-delay-3">
+        <span class="ingredient-symbol">✦</span>
+        <div class="ingredient-name">Zero Fillers</div>
+        <div class="ingredient-detail">Sem conservantes · Sem glúten<br>100% vegano</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-banner">
+  <div class="section-label reveal">Comece Hoje</div>
+  <h2 class="section-title reveal">Seu corpo<br>já <em>sabe o caminho</em></h2>
+  <p class="cta-subtitle reveal">Nós apenas fornecemos a matéria-prima.</p>
+  <div class="cta-big reveal">
+    <button class="btn-primary" style="font-size:.8rem;padding:1.2rem 3.5rem;letter-spacing:.25em" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Ver Todos os Produtos</button>
+  </div>
+</section>
+
+<!-- ANVISA DISCLAIMER BAR -->
+<div style="background:#0A1F14;border-top:1px solid rgba(201,164,74,.15);padding:1.5rem 3rem;text-align:center">
+  <p style="font-family:'Raleway',sans-serif;font-size:.68rem;letter-spacing:.06em;line-height:1.7;color:rgba(240,232,208,.35);max-width:900px;margin:0 auto">
+    <sup>*</sup> Alegações baseadas na lista positiva da Instrução Normativa ANVISA nº 28/2018. · <strong style="color:rgba(240,232,208,.5)">Este produto é um suplemento alimentar e não substitui uma alimentação variada e equilibrada.</strong> · Gestantes, nutrizes e crianças somente devem consumir este produto sob orientação de médico ou nutricionista. · <strong style="color:rgba(240,232,208,.5)">Este produto não é um medicamento.</strong> · Mantenha fora do alcance de crianças. · Não exceda a dose diária recomendada.
+  </p>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Green Matter</div>
+  <div style="text-align:center">
+    <div class="footer-copy">© 2026 Green Matter Produtos Naturais</div>
+    <div style="font-family:'Raleway',sans-serif;font-size:.6rem;letter-spacing:.1em;color:rgba(240,232,208,.18);margin-top:.35rem;text-transform:uppercase">
+      Green Labs Produtos Naturais LTDA &nbsp;·&nbsp; CNPJ 65.717.466/0001-58
+    </div>
+  </div>
+  <nav class="footer-links">
+    <a href="#">Política de Privacidade</a>
+    <a href="#">Termos</a>
+    <a href="#">Contato</a>
+  </nav>
+</footer>
+
+<script>
+// CURSOR
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cursor.style.left=mx+'px';cursor.style.top=my+'px'});
+function animRing(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animRing)}
+animRing();
+document.querySelectorAll('button,a,.product-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{ring.style.width='60px';ring.style.height='60px';ring.style.borderColor='rgba(201,164,74,.8)'});
+  el.addEventListener('mouseleave',()=>{ring.style.width='36px';ring.style.height='36px';ring.style.borderColor='rgba(201,164,74,.5)'});
+});
+
+// NAV SCROLL
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>60);
+});
+
+// CANVAS PARTICLES
+const canvas=document.getElementById('bg-canvas');
+const ctx=canvas.getContext('2d');
+let W,H,particles=[];
+
+function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight}
+resize();window.addEventListener('resize',resize);
+
+class Particle{
+  constructor(){this.reset()}
+  reset(){
+    this.x=Math.random()*W;
+    this.y=H+20;
+    this.size=Math.random()*1.5+.3;
+    this.speedY=-(Math.random()*.4+.1);
+    this.speedX=(Math.random()-.5)*.15;
+    this.opacity=0;
+    this.maxOpacity=Math.random()*.3+.05;
+    this.life=0;
+    this.maxLife=Math.random()*400+200;
+    this.gold=Math.random()>.5;
+  }
+  update(){
+    this.life++;
+    this.x+=this.speedX;
+    this.y+=this.speedY;
+    const progress=this.life/this.maxLife;
+    if(progress<.2)this.opacity=progress/0.2*this.maxOpacity;
+    else if(progress>.7)this.opacity=(1-progress)/.3*this.maxOpacity;
+    else this.opacity=this.maxOpacity;
+    if(this.life>=this.maxLife)this.reset();
+  }
+  draw(){
+    ctx.save();
+    ctx.globalAlpha=this.opacity;
+    if(this.gold){ctx.fillStyle='#C9A44A'}
+    else{ctx.fillStyle='rgba(42,90,44,.8)'}
+    ctx.beginPath();
+    ctx.arc(this.x,this.y,this.size,0,Math.PI*2);
+    ctx.fill();
+    ctx.restore();
+  }
+}
+
+// Create geometric constellation lines
+class ConstellationNode{
+  constructor(){
+    this.x=Math.random()*W;
+    this.y=Math.random()*H;
+    this.vx=(Math.random()-.5)*.12;
+    this.vy=(Math.random()-.5)*.12;
+    this.size=Math.random()*1+.4;
+  }
+  update(){
+    this.x+=this.vx;this.y+=this.vy;
+    if(this.x<0||this.x>W)this.vx*=-1;
+    if(this.y<0||this.y>H)this.vy*=-1;
+  }
+  draw(){
+    ctx.save();
+    ctx.globalAlpha=.12;
+    ctx.fillStyle='#C9A44A';
+    ctx.beginPath();
+    ctx.arc(this.x,this.y,this.size,0,Math.PI*2);
+    ctx.fill();
+    ctx.restore();
+  }
+}
+
+for(let i=0;i<80;i++)particles.push(new Particle());
+const nodes=[];
+for(let i=0;i<25;i++)nodes.push(new ConstellationNode());
+
+function drawConnections(){
+  for(let i=0;i<nodes.length;i++){
+    for(let j=i+1;j<nodes.length;j++){
+      const dx=nodes[i].x-nodes[j].x,dy=nodes[i].y-nodes[j].y;
+      const dist=Math.sqrt(dx*dx+dy*dy);
+      if(dist<180){
+        ctx.save();
+        ctx.globalAlpha=(.04*(1-dist/180));
+        ctx.strokeStyle='#C9A44A';
+        ctx.lineWidth=.4;
+        ctx.beginPath();
+        ctx.moveTo(nodes[i].x,nodes[i].y);
+        ctx.lineTo(nodes[j].x,nodes[j].y);
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+  }
+}
+
+function loop(){
+  ctx.clearRect(0,0,W,H);
+  nodes.forEach(n=>{n.update();n.draw()});
+  drawConnections();
+  particles.forEach(p=>{p.update();p.draw()});
+  requestAnimationFrame(loop);
+}
+loop();
+
+// SCROLL REVEAL
+const revealEls=document.querySelectorAll('.reveal');
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')});
+},{threshold:.12});
+revealEls.forEach(el=>observer.observe(el));
+
+// PRODUCT CARD parallax-tilt
+document.querySelectorAll('.product-card').forEach(card=>{
+  card.addEventListener('mousemove',e=>{
+    const rect=card.getBoundingClientRect();
+    const x=(e.clientX-rect.left)/rect.width-.5;
+    const y=(e.clientY-rect.top)/rect.height-.5;
+    card.style.transform=`translateY(-4px) rotateX(${-y*4}deg) rotateY(${x*4}deg)`;
+    card.style.transformOrigin='center center';
+  });
+  card.addEventListener('mouseleave',()=>{
+    card.style.transform='translateY(0) rotateX(0) rotateY(0)';
+  });
+});
+</script>
+</body>
+</html>

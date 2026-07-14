@@ -324,7 +324,10 @@ footer{
   padding:3rem 3rem;
   border-top:1px solid rgba(201,164,74,.12);
   display:flex;align-items:center;justify-content:space-between;
+  position:relative;z-index:10;
+  background:var(--black);
 }
+.footer-links a{position:relative;z-index:11}
 .footer-logo{font-size:1.1rem;letter-spacing:.35em;font-weight:300;color:var(--gold);text-transform:uppercase}
 .footer-copy{font-family:'Raleway',sans-serif;font-size:.69rem;letter-spacing:.12em;color:rgba(240,232,208,.25);text-transform:uppercase}
 .footer-links{display:flex;gap:2rem}
@@ -575,7 +578,7 @@ footer{
 </section>
 
 <!-- ANVISA DISCLAIMER BAR -->
-<div style="background:#0A1F14;border-top:1px solid rgba(201,164,74,.15);padding:1.5rem 3rem;text-align:center">
+<div style="background:#0A1F14;border-top:1px solid rgba(201,164,74,.15);padding:1.5rem 3rem;text-align:center;position:relative;z-index:10">
   <p style="font-family:'Raleway',sans-serif;font-size:.68rem;letter-spacing:.06em;line-height:1.7;color:rgba(240,232,208,.35);max-width:900px;margin:0 auto">
     <sup>*</sup> Alegações baseadas na lista positiva da Instrução Normativa ANVISA nº 28/2018. · <strong style="color:rgba(240,232,208,.5)">Este produto é um suplemento alimentar e não substitui uma alimentação variada e equilibrada.</strong> · Gestantes, nutrizes e crianças somente devem consumir este produto sob orientação de médico ou nutricionista. · <strong style="color:rgba(240,232,208,.5)">Este produto não é um medicamento.</strong> · Mantenha fora do alcance de crianças. · Não exceda a dose diária recomendada.
   </p>
@@ -590,11 +593,11 @@ footer{
       Green Labs Produtos Naturais LTDA &nbsp;·&nbsp; CNPJ 65.717.466/0001-58
     </div>
   </div>
-  <nav class="footer-links">
+  <div class="footer-links">
     <a href="#">Política de Privacidade</a>
     <a href="#">Termos</a>
     <a href="#">Contato</a>
-  </nav>
+  </div>
 </footer>
 
 <script>
